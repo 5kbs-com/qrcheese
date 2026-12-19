@@ -1,0 +1,86 @@
+<!-- 5KBS QRCheese workspace; shared shell and theme are supplied by the host. -->
+
+
+<section class="template-strip card">
+<div class="strip-head"><div class="strip-title"><span>Template collection</span><button aria-label="View all QR templates" class="link-btn view-all-link button" data-open-templates="1" id="viewAllTemplatesTop" type="button">View all</button></div><span class="oneclick">Apply instantly</span></div>
+<div class="template-rail"><button type="button" class="rail-arrow button" id="templatePrev" aria-label="Previous templates"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m14 6-6 6 6 6"/></svg></button><div class="template-row" id="templateRow" aria-label="QR templates"></div><button type="button" class="rail-arrow button" id="templateNext" aria-label="Next templates"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m10 6 6 6-6 6"/></svg></button></div>
+</section>
+<div class="layout">
+<div class="builder-col">
+<section class="builder card">
+<div class="builder-head"><div><h2>Design Studio</h2><span class="selected-template" id="selectedTemplateName" aria-live="polite">Custom design</span><p>Choose your content, then refine the shape, colour and details.</p></div></div>
+<div class="tabbar-wrap">
+<button aria-label="Previous tab" class="tab-arrow button" id="tabPrev" type="button"><svg class="icon" viewbox="0 0 24 24"><path d="m15.4 5.4 1.4 1.4L11.6 12l5.2 5.2-1.4 1.4L8.8 12l6.6-6.6Z" fill="currentColor"></path></svg></button>
+<div class="tab-scroller" id="tabs"></div>
+<button aria-label="Next tab" class="tab-arrow button" id="tabNext" type="button"><svg class="icon" viewbox="0 0 24 24"><path d="M8.6 18.6 7.2 17.2l5.2-5.2-5.2-5.2 1.4-1.4 6.6 6.6-6.6 6.6Z" fill="currentColor"></path></svg></button>
+</div>
+<div class="panels">
+<div class="panel active" data-panel="content">
+<div class="content-type-card">
+<div class="field full"><label>Data Content</label><button aria-label="Select content type" class="selectlike type-display button" id="contentTypeBtn" type="button"><span id="contentTypeLabel">Text / URL</span><svg class="icon" viewbox="0 0 24 24"><path d="m7 10 5 5 5-5H7Z" fill="currentColor"></path></svg></button></div>
+<div class="dynamic-fields grid" id="contentFields"></div>
+<div class="payload-actions"><button aria-expanded="false" class="link-btn payload-toggle button" id="togglePayload" type="button">Show raw data payload</button></div><div class="field full payload-panel hidden" id="payloadPanel"><label>Raw Payload <span class="muted">Read-only</span></label><textarea aria-label="Generated raw payload" id="payload" readonly="" rows="8" spellcheck="false"></textarea></div>
+</div>
+</div>
+<div class="panel" data-panel="modules">
+<div class="grid">
+<div class="field"><label>Module Style</label><select aria-label="Select module style" id="moduleStyle"></select></div><div class="field"><label>Shape Mode</label><select aria-label="Select shape mode" id="moduleShapeMode"></select></div>
+<div class="field"><label>Color Mode</label><select aria-label="Select color mode" id="moduleColorMode"></select></div><div class="field"><label>Join Mode</label><select aria-label="Select join mode" id="moduleJoinMode"></select></div>
+<div class="field"><label class="check"><input id="moduleJoin" type="checkbox"/> Connect modules</label></div><div class="field"><label class="check"><input id="pixelPerfect" type="checkbox"/> Pixel perfect</label></div>
+<div class="field"><label>Connector Line</label><select aria-label="Connector mode" id="moduleConnectorMode"></select></div><div class="field"><label>Connector Shape</label><select aria-label="Connector shape" id="moduleConnectorShape"></select></div>
+<div class="field"><label>Connector Width <span id="moduleConnectorWidthVal"></span></label><input aria-label="Adjust connector width" id="moduleConnectorWidth" max="0.5" min="0.04" step="0.01" type="range"/></div>
+<div class="field"><label>Connector Opacity <span id="moduleConnectorOpacityVal"></span></label><input aria-label="Adjust connector opacity" id="moduleConnectorOpacity" max="1" min="0.05" step="0.01" type="range"/></div>
+<div class="field full"><label>Color Palette</label><div class="palette-list" id="modulePaletteList"></div><button class="ghost-btn button" id="addPaletteColor" type="button"><svg class="icon" viewbox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z" fill="currentColor"></path></svg>Add color</button></div>
+<details class="advanced field full"><summary>Advanced layout</summary><div class="field"><label>Alternative styles</label><div role="group" aria-label="Select alternative module styles" class="style-chip-box" id="moduleAltStylesBox"></div><p class="hint">Choose additional shapes to mix with your main module style.</p></div></details>
+</div>
+</div>
+<div class="panel" data-panel="eyes">
+<div class="grid"><div class="field"><label>Outer Frame (Eye)</label><select aria-label="Select eye frame style" id="eyeFrameStyle"></select></div><div class="field"><label>Inner Ball (Pupil)</label><select aria-label="Select eye ball style" id="eyeBallStyle"></select></div></div>
+</div>
+<div class="panel" data-panel="paints">
+<div class="grid">
+<div class="field"><label>Background Color</label><input aria-label="Choose background color" id="background" type="color"/></div>
+<div class="field"><label class="check"><input id="scanSafeMode" type="checkbox"/> Scan-safe mode</label></div>
+<div class="field"><label>Safe Maximum Luma <span id="scanSafeMaxLumaVal"></span></label><input aria-label="Adjust maximum luma for safe scanning" id="scanSafeMaxLuma" max="0.5" min="0.18" step="0.01" type="range"/></div>
+</div>
+<div class="divider"></div><div id="paintControls"></div>
+</div>
+<div class="panel" data-panel="image">
+<div class="grid">
+<div class="field full"><label>Logo / Image URL</label><input aria-label="Enter logo URL" class="input" id="logoSrc" placeholder="https://example.com/logo.png" type="url"/></div>
+<div class="field full"><label>Upload File <span class="muted">PNG, JPG, SVG, WEBP</span></label><input accept="image/png,image/jpeg,image/webp,image/svg+xml,image/gif" aria-label="Upload logo file" class="input file-input" id="logoFile" type="file"/></div>
+<div class="field"><label>Display Mode</label><select aria-label="Select logo display mode" id="logoMode"></select></div><div class="field"><label>Cross-Origin Policy</label><select aria-label="Select cross-origin policy" id="crossOrigin"></select></div>
+<div class="field"><label>Size <span id="logoSizeVal"></span></label><input aria-label="Adjust logo size" id="logoSize" max="0.3" min="0.1" step="0.01" type="range"/></div>
+<div class="field"><label>Padding <span id="logoPaddingVal"></span></label><input aria-label="Adjust logo padding" id="logoPadding" max="0.12" min="0" step="0.01" type="range"/></div>
+<div class="field"><label>Border Radius <span id="logoRadiusVal"></span></label><input aria-label="Adjust logo border radius" id="logoRadius" max="0.5" min="0" step="0.01" type="range"/></div><div class="field"><label>Logo Background</label><input aria-label="Choose logo background color" id="logoBackground" type="color"/></div>
+<details class="advanced field full"><summary>Advanced image settings</summary><div class="grid"><div class="field"><label>Watermark Opacity</label><input aria-label="Adjust watermark opacity" id="watermarkOpacity" max="1" min="0" step="0.01" type="range"/></div><div class="field"><label>Watermark Size</label><input aria-label="Adjust watermark size" id="watermarkSize" max="1.25" min="0.05" step="0.01" type="range"/></div><div class="field"><label>Fill Mode</label><select aria-label="Select image fill mode" id="imageFillMode"></select></div><div class="field"><label>Image Sampling</label><select aria-label="Select image sample method" id="imageFillSample"></select></div><div class="field"><label>Minimum Contrast</label><input aria-label="Adjust image minimum contrast" id="imageFillMinContrast" max="1" min="0" step="0.01" type="range"/></div><div class="field"><label>Resample Contrast</label><input aria-label="Adjust resample contrast" id="resampleContrast" max="2" min="0" step="0.01" type="range"/></div></div></details>
+</div>
+</div>
+<div class="panel" data-panel="output">
+<div class="grid">
+<div class="field"><label>Export Size (px)</label><input aria-label="Set export size in pixels" class="input" id="size" max="4096" min="128" step="16" type="number"/></div><div class="field"><label>Margin (Blank space)</label><input aria-label="Set margin size" class="input" id="margin" max="12" min="0" step="1" type="number"/></div>
+<div class="field"><label>QR Version</label><select aria-label="Select QR version" id="version"></select></div><div class="field"><label>Error Correction Level</label><select aria-label="Select error correction level" id="errorCorrection"><option value="L">L (Low)</option><option value="M">M (Medium)</option><option value="Q">Q (Quartile)</option><option value="H">H (High)</option></select></div>
+<div class="field"><label>Mask Pattern</label><select aria-label="Select mask pattern" id="maskPattern"></select></div><div class="field"><label>Render Quality</label><select aria-label="Select render quality" id="renderQuality"></select></div>
+<div class="field"><label class="check"><input id="snapSquareModules" type="checkbox"/> Snap square modules</label></div><div class="field"><label class="check"><input id="strictSvg" type="checkbox"/> Use strict SVG</label></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<aside class="preview-col">
+<section class="preview card">
+<div class="preview-head"><div><h2>Live Preview</h2><p>Preview your design. Export at the size you need.</p></div></div>
+<div class="qr-stage" id="qrStage"><div class="rendering"><span class="spinner"></span><b>Building preview</b></div></div>
+<div class="preview-actions">
+<button aria-label="Download QR code as PNG" class="tool-btn button primary" id="savePng" type="button"><svg class="icon" viewbox="0 0 24 24"><path d="M5 20h14v-2H5v2ZM19 9h-4V3H9v6H5l7 7 7-7Z" fill="currentColor"></path></svg>Save PNG</button>
+<button aria-label="Download QR code as SVG" class="tool-btn button primary" id="saveSvg" type="button"><svg class="icon" viewbox="0 0 24 24"><path d="M12 3 4 7v10l8 4 8-4V7l-8-4Zm0 2.2L17.5 8 12 10.8 6.5 8 12 5.2ZM6 9.6l5 2.5v6.3l-5-2.5V9.6Zm7 8.8v-6.3l5-2.5v6.3l-5 2.5Z" fill="currentColor"></path></svg>Save SVG</button>
+<button aria-label="Copy current configuration" class="tool-btn button" id="copyConfig" type="button"><svg class="icon" viewbox="0 0 24 24"><path d="M8 7h11v14H8V7Zm2 2v10h7V9h-7ZM5 3h11v2H7v11H5V3Z" fill="currentColor"></path></svg>Copy Config</button>
+<button aria-label="Load a saved configuration" class="tool-btn button" id="loadConfig" type="button"><svg class="icon" viewbox="0 0 24 24"><path d="m8.7 16.3-4.3-4.3 4.3-4.3 1.4 1.4-2.9 2.9 2.9 2.9-1.4 1.4Zm6.6 0-1.4-1.4 2.9-2.9-2.9-2.9 1.4-1.4 4.3 4.3-4.3 4.3ZM11.2 18l-1.9-.6 3.5-11.4 1.9.6L11.2 18Z" fill="currentColor"></path></svg>Load Config</button>
+</div>
+<div class="reset-row"><button aria-label="Reset to default style" class="tool-btn button" id="resetConfig" type="button"><svg aria-hidden="true" class="icon" viewbox="0 0 24 24"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 2v12h12V6H6Zm3 3h6v2H9V9Zm0 4h4v2H9v-2Z" fill="currentColor"></path></svg>Reset style</button></div>
+<div class="details-toggle"><button aria-expanded="false" class="link-btn button" id="toggleInfo" type="button">QR specs</button><button aria-expanded="false" class="link-btn button" id="toggleReport" type="button">Scan report</button></div>
+<pre aria-live="polite" class="details-box hidden" id="infoBox"></pre><pre aria-live="polite" class="details-box hidden" id="reportBox"></pre>
+</section>
+</aside>
+</div>
+<div aria-hidden="true" class="modal-backdrop" data-title="QRCheese" data-utility-modal="show" id="modalBackdrop"><div aria-labelledby="modalTitle" aria-modal="true" class="modal" role="dialog"><div class="modal-head"><h3 id="modalTitle">Notice</h3><button aria-label="Close modal" class="bar-btn icon-only button" id="modalClose" type="button"><svg class="icon" viewbox="0 0 24 24"><path d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm11.2 0L19 6.4 6.4 19 5 17.6 17.6 5Z" fill="currentColor"></path></svg></button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot" id="modalFoot"></div></div></div><div aria-hidden="true" class="zoom-backdrop" data-title="Preview" data-utility-modal="show" id="zoomBackdrop"><button aria-label="Close zoomed view" class="zoom-close button" id="zoomClose" type="button"><svg class="icon" viewbox="0 0 24 24"><path d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm11.2 0L19 6.4 6.4 19 5 17.6 17.6 5Z" fill="currentColor"></path></svg></button><div class="zoom-stage" id="zoomStage"><div class="zoom-content" id="zoomContent"></div></div><div class="zoom-help">Scroll or pinch to zoom. Drag to move. Tap outside or press Esc to close.</div></div><div aria-busy="true" aria-live="polite" class="app-loading" id="scriptLoading"><div class="app-loading-card"><span class="spinner"></span><b>Loading QRCheese</b><span>Initializing the QR engine. This will just take a second.</span></div></div>

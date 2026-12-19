@@ -1,0 +1,7 @@
+# QRCheese
+
+> Turn a link, Wi-Fi login or contact into a custom QR code. Choose your colors and download an SVG or PNG.
+
+- [Open the app](https://qrcheese.kio.run/#app)
+- [Tiếng Việt](https://qrcheese.kio.run/vi/)
+- [5KBS](https://www.5kbs.com/en/app/qrcheese)
